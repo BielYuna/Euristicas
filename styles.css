@@ -1,0 +1,121 @@
+/* Custom styles for enhanced animations */
+@import url('https://fonts.googleapis.com/css2?family=Times+New+Roman:wght@400;700&display=swap');
+
+body {
+  font-family: 'Times New Roman', serif;
+}
+
+/* Matrix Rain Canvas */
+#matrixCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: -20;
+  pointer-events: none;
+}
+
+/* Module hover effects */
+.heuristic-module {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.heuristic-module:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.heuristic-module.selected {
+  ring: 2px solid #60a5fa;
+  transform: scale(1.02);
+}
+
+/* Severity badges */
+.severity-low {
+  background-color: #eab308;
+}
+
+.severity-low:hover {
+  background-color: #ca8a04;
+}
+
+.severity-medium {
+  background-color: #f97316;
+}
+
+.severity-medium:hover {
+  background-color: #ea580c;
+}
+
+.severity-high {
+  background-color: #ef4444;
+}
+
+.severity-high:hover {
+  background-color: #dc2626;
+}
+
+/* Modal animations */
+.modal-enter {
+  animation: modalEnter 0.3s ease-out;
+}
+
+.modal-exit {
+  animation: modalExit 0.3s ease-in;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .heuristic-module:hover {
+    transform: none;
+  }
+}
+
+/* Backdrop blur support */
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Custom scrollbar for modal */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
